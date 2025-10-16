@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: openproject-proxy
+    env: python
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: OPENPROJECT_BASE
+        value: https://proyectos.adip.cdmx.gob.mx
+      - key: OPENPROJECT_API_TOKEN
+        sync: false  # la pones manualmente en el panel de Render
